@@ -35,6 +35,15 @@ final class MovieLibrary {
 
     private MovieLibrary(CancellationSignal signal) { this.signal = signal; }
 
+    static boolean directAccess() {
+        if (Build.VERSION.SDK_INT < 30) return false;
+        try { return Environment.isExternalStorageManager(); }
+        catch (RuntimeException unavailable) {
+            // Some Android builds index the primary volume even when there are no volumes.
+            return false;
+        }
+    }
+
     static boolean hasDrive(Context context) { return !drives(context).isEmpty(); }
 
     static boolean attached(boolean removable, boolean emulated, String state) {
@@ -92,7 +101,9 @@ final class MovieLibrary {
                 // of slow filesystem probes on every return to an already indexed shelf.
                 if (safeFolder(root,folder)) {
                     refresh.accept(folder.getAbsolutePath());
-                    if (before == library.movies.size()) {
+                    // With direct access, even a populated index can omit unclassified .VOB
+                    // titles. Merge the bounded read-only walk, retaining indexed URIs and durations.
+                    if (before == library.movies.size() || directAccess()) {
                         library.remaining = MAX_FILES;
                         library.walk(folder.toPath(), root, drive, 0);
                     }

@@ -169,7 +169,7 @@ final class MovieDrawer {
     }
 
     private boolean hasVideo() {
-        return host.checkSelfPermission(READ_VIDEO) == PackageManager.PERMISSION_GRANTED;
+        return host.checkSelfPermission(READ_VIDEO) == PackageManager.PERMISSION_GRANTED || MovieLibrary.directAccess();
     }
 
     private void refreshDrive() {
@@ -387,7 +387,7 @@ final class MovieDrawer {
         cancelCenter();
         route.selected=slot;
         if (route.choosing() && slot==MovieRoute.MEMORIES) {
-            if (Build.VERSION.SDK_INT>=33 && host.checkSelfPermission(
+            if (Build.VERSION.SDK_INT>=33 && !MovieLibrary.directAccess() && host.checkSelfPermission(
                     Manifest.permission.READ_MEDIA_IMAGES)!=PackageManager.PERMISSION_GRANTED) {
                 waitingImages=true;
                 host.requestPermissions(new String[]{Manifest.permission.READ_MEDIA_IMAGES},PERMISSION_REQUEST);

@@ -72,6 +72,7 @@ public final class CinemaSetup extends Activity {
         if(first) row(R.string.cinema_access,this::permissions);
         if (MovieLibrary.hasDrive(this)) row(R.string.cinema_drive,()->{setResult(MEDIA);finish();});
         row(R.string.cinema_wallpapers,this::wallpapers);
+        row(R.string.cinema_icon_style,this::icons);
         row(R.string.cinema_apps,()->{setResult(LIBRARY);finish();});
         row(R.string.reorder,()->{
             setResult(RESULT_OK,new Intent().putExtra(LauncherSettingsActivity.EXTRA_REORDER,true));
@@ -133,6 +134,53 @@ public final class CinemaSetup extends Activity {
         labels.add(allowed ? getString(R.string.cinema_granted,getString(label)) : getString(label));
         actions.add(allowed ? this::manage : ()->requestPermissions(names,ACCESS));
     }
+    private void directAccess() {
+        if (Build.VERSION.SDK_INT < 30) return;
+        new AlertDialog.Builder(this).setTitle(R.string.cinema_direct_access)
+                .setMessage(R.string.cinema_direct_info)
+                .setNegativeButton(android.R.string.cancel,null)
+                .setPositiveButton(R.string.cinema_direct_manage,(dialog,index)->{
+                    try {
+                        startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                                Uri.parse("package:" + getPackageName())));
+                    } catch (ActivityNotFoundException | SecurityException missing) {
+                        try { startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)); }
+                        catch (ActivityNotFoundException | SecurityException unsupported) {
+                            new AlertDialog.Builder(this).setMessage(R.string.cinema_direct_missing)
+                                    .setPositiveButton(android.R.string.ok,null).show();
+                        }
+                    }
+                }).show();
+    }
+
+    private void icons() {
+        busy = true;
+        worker.execute(() -> {
+            Map<String,String> packs = CinemaIcons.available(this);
+            runOnUiThread(() -> {
+                busy = false;
+                if (isFinishing() || isDestroyed()) return;
+                List<String> values = new ArrayList<>(Arrays.asList("", CinemaIcons.DARK));
+                List<String> labels = new ArrayList<>(Arrays.asList(getString(R.string.cinema_icon_default),
+                        getString(R.string.cinema_icon_dark)));
+                for (Map.Entry<String,String> entry : packs.entrySet()) {
+                    values.add(entry.getKey());
+                    labels.add(getString(R.string.cinema_icon_pack,entry.getValue()));
+                }
+                int selected = values.indexOf(prefs.getString(CinemaIcons.KEY, ""));
+                TextView info = label(getString(R.string.cinema_icon_info),27,Color.WHITE);
+                info.setPadding(px(45),px(32),px(45),px(20));
+                new AlertDialog.Builder(this).setCustomTitle(info)
+                        .setSingleChoiceItems(labels.toArray(new String[0]), selected, (d,i)->{
+                            d.dismiss();
+                            prefs.edit().putString(CinemaIcons.KEY,values.get(i)).apply();
+                            revision();
+                            finish();
+                        }).setNegativeButton(android.R.string.cancel,null).show();
+            });
+        });
+    }
+
     private void permissions(){
         List<String> labels=new ArrayList<>();
         List<Runnable> actions=new ArrayList<>();
@@ -140,6 +188,11 @@ public final class CinemaSetup extends Activity {
         if(DeviceProfile.wifi(this)) permission(labels,actions,R.string.cinema_ssid,DeviceProfile.wifiAccess());
         if(Build.VERSION.SDK_INT>=31 && DeviceProfile.bluetooth(this))
             permission(labels,actions,R.string.cinema_audio,new String[]{Manifest.permission.BLUETOOTH_CONNECT});
+        if (Build.VERSION.SDK_INT >= 30) {
+            String title = getString(R.string.cinema_direct_access);
+            labels.add(MovieLibrary.directAccess() ? getString(R.string.cinema_granted, title) : title);
+            actions.add(this::directAccess);
+        }
         labels.add(getString(R.string.cinema_manage_access));
         actions.add(this::manage);
         TextView explanation=label(getString(R.string.cinema_access_info),27,Color.WHITE);

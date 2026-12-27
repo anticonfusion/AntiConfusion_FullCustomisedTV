@@ -47,7 +47,31 @@ This restores the previous Home choice when Android permits it. If the saved com
 - **Missing drive** — Check the TV can read the drive, check folder capitalization, and grant access to the relevant media types. Selected-photo access may expose only part of a collection.
 - **Blank picture or silent video** — Try a smaller JPEG or an H.264/AAC MP4 to distinguish file support from storage access. HEIC previews can take a few seconds. The library indexes up to 2,000 movies and examines up to 20,000 entries per scan.
 - **Shuffle a folder** — Go to **Gear → Choose a background → Shuffle a folder**. Select a USB drive or TV storage, browse to your photos, select **Use this folder**, then choose a time interval. Back goes up a level. Directly contained photos appear in random order without copying them. If the drive is disconnected, the launcher falls back to its background at the next change and retries. Select **Stop shuffling** in the same menu to restore your previous background.
-- **Empty DVD folder** — Some TVs classify DVD VOB files as generic data, so Android may hide them from media apps. IFO files contain navigation information. A separate compatible video export can be used when needed.
+- **Empty DVD folder** — Some TVs classify DVD VOB files as generic data, so Android may hide them from media apps. IFO files contain navigation information. See [direct USB playback](#direct-usb-playback).
 - **No wallpaper picker** — Put JPEG, PNG or WebP files of at most 10 MiB each in `Wallpapers/` on USB. Open **Gear → Choose a background → Import from USB**. The local picker accepts files up to 24 MiB. Up to 100 imported backgrounds are listed.
 - **Missing Wi-Fi or audio name** — Check optional permissions. Some firmware hides the Wi-Fi name when location services are off. Bluetooth labels refer to audio devices.
 - **Home button opens the stock screen** — Use Cinema Home as an ordinary app if the firmware does not expose a Home chooser. Avoid disabling stock TV packages.
+
+## Direct USB playback
+
+Try regular media access first. Some Android TVs hide .VOB videos that they classify as generic files. On Android 11 and later, **Gear → Optional permissions → DVD videos · All files access** explains how to enable or revoke direct access. This is a broad Android permission allowing the app to read and write shared storage. Use it only when necessary. The player opens the originals read-only without renaming, converting or copying them.
+
+If the TV has no settings screen for this permission, an owner with an authorized ADB connection can explicitly enable it for Cinema Home. Replace TV_SERIAL with the intended device from `adb devices`.
+
+```sh
+adb -s TV_SERIAL shell cmd appops set --uid com.anticonfusion.cinemahome MANAGE_EXTERNAL_STORAGE allow
+```
+
+To revoke access and restore the system default, run
+
+```sh
+adb -s TV_SERIAL shell cmd appops set --uid com.anticonfusion.cinemahome MANAGE_EXTERNAL_STORAGE default
+```
+
+Reopen Movies or Memories after changing access. Each readable .VOB appears as a separate clip. Playback depends on the TV's codecs. DVD menus, IFO navigation and encrypted discs are unsupported.
+
+## App icons
+
+Go to **Gear → App icons**. Select **Cinema Dark · Automatic** to style existing and future apps. It uses an Android monochrome layer when available and adapts older icons to the dark tiles. Some detailed icons retain grayscale artwork. **Original app icons** restores the defaults.
+
+Installed packs that advertise a supported Android launcher theme and supply an `appfilter.xml` in resources or assets appear automatically in this menu. Cinema Home looks for the exact activity first, then the app package. Unmatched apps keep their own icons. Reopen this menu after installing a pack. These preferences only affect Cinema Home.

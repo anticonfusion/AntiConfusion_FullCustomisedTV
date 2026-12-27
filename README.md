@@ -19,6 +19,7 @@ A remote-friendly, offline launcher for Android TV and Google TV. Choose your ap
 | Show or hide apps | Press OK to change which apps appear. Newly installed TV apps appear automatically. |
 | Reorder apps | Pick up a tile with OK, move it with the arrows, and press Back to place it. Press Back again to finish. |
 | Choose a background | Select a landscape, import images or shuffle a photo folder on USB or TV storage. |
+| App icons | Keep the originals, automatically adapt new and existing app icons to Cinema Dark, or choose a compatible icon pack installed on the TV. |
 | Optional permissions | Enable USB media, the current Wi-Fi name or the connected Bluetooth audio name independently. |
 | Launcher settings | Adjust the clock, motion and layout. Rows center automatically and fit up to five apps. |
 | TV settings | Open the device’s settings. |
@@ -43,6 +44,8 @@ Wallpapers/
 ```
 
 Press **Down** from the last app row, then choose **Movies** or **Memories**. **Up** on the two-card chooser returns to Home. **Gear → Choose a background → Shuffle a folder** plays a random sequence of photos from a folder you choose every 1, 5, 15 or 30 minutes while Home is visible. Subfolders and videos are excluded. Use the same menu to stop and restore your previous background.
+
+For unindexed DVD video files, see [direct USB playback](docs/INSTALL.md#direct-usb-playback).
 
 **Wallpapers** is optional. Import its pictures through the gear. Copies you import as backgrounds will be visible to everyone on Home.
 

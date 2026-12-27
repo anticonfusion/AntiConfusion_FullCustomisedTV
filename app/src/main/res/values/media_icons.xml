@@ -1,0 +1,11 @@
+<resources>
+    <string name="cinema_direct_access" translatable="false">DVD videos · All files access</string>
+    <string name="cinema_direct_info" translatable="false">Some TVs hide DVD video files (.VOB) from media apps. Android’s optional All files access permits reading and writing shared storage, including USB. Cinema Home only reads videos in Movies and Memories. It does not copy or convert them. You can revoke access in Android settings or through ADB.</string>
+    <string name="cinema_direct_missing" translatable="false">This TV has no All files access screen. Use the ADB instructions in the installation guide to enable or revoke access.</string>
+    <string name="cinema_direct_manage" translatable="false">Open Android settings</string>
+    <string name="cinema_icon_style" translatable="false">App icons</string>
+    <string name="cinema_icon_default" translatable="false">Original app icons</string>
+    <string name="cinema_icon_dark" translatable="false">Cinema Dark · Automatic</string>
+    <string name="cinema_icon_info" translatable="false">Cinema Dark adapts to newly installed apps. Compatible Android icon packs installed on this TV also appear here. Missing icons keep their original artwork.</string>
+    <string name="cinema_icon_pack" translatable="false">Pack · %1$s</string>
+</resources>

@@ -153,6 +153,29 @@ public class MosaicTest {
         assertThrows(android.os.OperationCanceledException.class,()->MovieLibrary.coverFiles(album,cancel));
     }
 
+    @Test public void unindexedDvdAlbumUsesOriginalReadOnlyFileUris() throws Exception {
+        storage.addStorageVolume(new StorageVolumeBuilder("disk",disk,"USB",android.os.Process.myUserHandle(),"mounted")
+                .setIsRemovable(true).setIsEmulated(false).setFsUuid("FAKE-USB").build());
+        String album="Memories/Family's DVD/";
+        write(album+"VIDEO_TS.IFO");
+        write(album+"VTS_01_1.VOB");
+        write(album+"VTS_01_2.vob");
+        write(album+"VTS_01_3.VoB");
+        write(album+"._VTS_01_4.VOB");
+        Files.createSymbolicLink(new File(disk,album+"link.VOB").toPath(),write("elsewhere.VOB").toPath());
+        List<MovieEntry> albums=MovieLibrary.scan(host,new CancellationSignal(),null,true,x->{});
+        assertEquals(1,albums.size());
+        List<MovieEntry> clips=MovieLibrary.scan(host,new CancellationSignal(),albums.get(0),true,x->{});
+        assertEquals(3,clips.size());
+        for (MovieEntry clip : clips) {
+            assertEquals(MovieEntry.Kind.VIDEO,clip.kind);
+            assertEquals("file",clip.sourceFile.getScheme());
+            assertTrue(clip.sourceFile.getPath().contains(album));
+            assertTrue(MovieIndex.memoryClipAllowed("/storage/FAKE-USB/"+album+new File(clip.sourceFile.getPath()).getName()));
+        }
+        assertEquals(6,new File(disk,album).list().length);
+    }
+
     private void chooser() throws Exception {
         FrameLayout root=new FrameLayout(host);
         host.setContentView(root);
