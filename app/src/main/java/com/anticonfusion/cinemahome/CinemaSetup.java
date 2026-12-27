@@ -70,7 +70,6 @@ public final class CinemaSetup extends Activity {
         setContentView(body);
         if(first) row(R.string.start_cinema,this::finish);
         if(first) row(R.string.cinema_access,this::permissions);
-        if (MovieLibrary.hasDrive(this)) row(R.string.cinema_drive,()->{setResult(MEDIA);finish();});
         row(R.string.cinema_wallpapers,this::wallpapers);
         row(R.string.cinema_icon_style,this::icons);
         row(R.string.cinema_apps,()->{setResult(LIBRARY);finish();});
@@ -80,7 +79,6 @@ public final class CinemaSetup extends Activity {
         });
         if(!first) row(R.string.cinema_access,this::permissions);
         row(R.string.launcher_settings,()->startActivity(new Intent(this,LauncherSettingsActivity.class)));
-        row(R.string.home_settings,()->startActivity(new Intent(this,HomeSettingsActivity.class)));
         row(R.string.cinema_tv,()->open(SystemSettings.intent(this,Settings.ACTION_SETTINGS)));
         menu.getChildAt(0).requestFocusFromTouch();
         prefs.edit().putBoolean(SEEN,true).apply();
