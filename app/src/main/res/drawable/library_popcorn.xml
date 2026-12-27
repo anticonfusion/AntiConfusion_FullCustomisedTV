@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp" android:height="140dp" android:viewportWidth="200" android:viewportHeight="140">
+    <path android:fillColor="#259FF8DD" android:pathData="M0,118 L172,0 H200 V22 L47,140 H0 Z"/>
+    <path android:fillColor="#32133651" android:pathData="M45,117 Q45,111 103,111 Q165,111 165,117 Q165,124 105,124 Q45,124 45,117"/>
+    <path android:fillColor="#FFECAB" android:pathData="M40,41 L42,49 50,51 42,53 40,61 38,53 30,51 38,49 Z M153,27 L155,34 162,36 155,38 153,45 151,38 144,36 151,34 Z M163,72 L165,80 172,82 165,84 163,92 161,84 154,82 161,80 Z"/>
+    <group android:rotation="7" android:pivotX="101" android:pivotY="78">
+        <path android:fillColor="#FFDA86" android:pathData="M62,58 Q49,48 63,41 Q60,28 75,30 Q78,18 89,24 Q99,10 111,25 Q123,19 129,34 Q140,32 141,45 Q151,53 134,62 Z"/>
+        <path android:fillColor="#FFF3BE" android:pathData="M62,55 Q53,44 69,41 Q61,29 76,30 Q78,16 89,27 Q98,10 109,25 Q126,19 125,37 Q140,30 139,48 Q146,51 137,56 Z"/>
+        <path android:fillColor="#F0AF55" android:pathData="M69,55 Q63,45 77,45 Q80,32 91,43 Q102,31 110,42 Q123,34 126,48 Q137,45 138,58 Z"/>
+        <path android:fillColor="#FFF1C0" android:pathData="M70,55 Q63,46 79,48 Q80,37 91,46 Q102,35 108,46 Q120,37 125,49 Q136,46 136,56 Z"/>
+        <path android:fillColor="#B63849" android:pathData="M59,55 H142 L130,116 Q100,122 72,116 Z"/>
+        <path android:fillColor="#F05C4D" android:pathData="M59,55 H119 L114,118 H84 L72,116 Z"/>
+        <path android:fillColor="#FFF1C9" android:pathData="M68,56 H80 L86,118 L76,117 Z M94,56 H107 L106,119 H96 Z M121,56 H133 L125,117 L115,118 Z"/>
+        <path android:fillColor="#FFDC95" android:pathData="M57,53 H144 V60 H57 Z"/>
+        <path android:fillColor="#B93445" android:strokeColor="#FFE6A7" android:strokeWidth="2.5" android:pathData="M101,84 m-16,0 a16,16 0,1 1,32 0 a16,16 0,1 1,-32 0"/>
+        <path android:fillColor="#FFDA84" android:pathData="M101,73 L104,80 112,81 106,86 108,94 101,90 94,94 96,86 90,81 98,80 Z"/>
+    </group>
+</vector>

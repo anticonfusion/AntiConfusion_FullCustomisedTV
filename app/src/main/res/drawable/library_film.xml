@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp" android:height="140dp" android:viewportWidth="200" android:viewportHeight="140">
+    <path android:fillColor="#38B197CE" android:pathData="M0,0 L190,140 H200 V90 L57,0 Z"/>
+    <path android:fillColor="#FFEAC3" android:pathData="M147,22 L149,31 158,33 149,35 147,44 145,35 136,33 145,31 Z M41,27 L43,33 49,35 43,37 41,43 39,37 33,35 39,33 Z"/>
+    <path android:strokeColor="#FFE7BB" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M25,79 h0.1 M119,14 h0.1 M166,52 h0.1 M174,116 h0.1 M55,121 h0.1"/>
+    <path android:fillColor="#172442" android:pathData="M78,91 Q120,111 150,81 Q171,60 200,71 V100 Q176,91 155,109 Q122,134 77,112 Z"/>
+    <path android:strokeColor="#DFA575" android:strokeWidth="2.7" android:strokeLineCap="round"
+        android:pathData="M119,100 l2,-0.4 M129,98 l2,-0.5 M139,94 l2,-1 M148,88 l2,-1.7 M156,81 l2,-1.5 M165,76 l2,-0.7 M175,73 h2 M185,73 h2 M111,118 h2 M122,117 l2,-0.3 M133,115 l2,-0.6 M143,111 l2,-1 M152,105 l2,-1.6 M161,98 l2,-1 M171,94 l2,-0.5 M181,93 h2"/>
+    <path android:fillColor="#76659F" android:pathData="M124,104 L137,100 V108 L124,112 Z M142,98 L155,88 V99 L142,107 Z M160,84 Q166,79 175,78 V88 Q166,90 160,94 Z M180,78 H196 V90 L180,88 Z"/>
+    <path android:fillColor="#BB694F" android:pathData="M86,73 m-47,0 a47,47 0,1 1,94 0 a47,47 0,1 1,-94 0"/>
+    <path android:fillColor="#F6AC60" android:pathData="M84,68 m-47,0 a47,47 0,1 1,94 0 a47,47 0,1 1,-94 0"/>
+    <path android:fillColor="#FFE29A" android:pathData="M84,68 m-43,0 a43,43 0,1 1,86 0 a43,43 0,1 1,-86 0"/>
+    <path android:fillColor="#FBC477" android:pathData="M51,95 L117,41 A43,43 0,0 1,51 95"/>
+    <path android:fillColor="#342B59" android:pathData="M84,42 m-10,0 a10,10 0,1 1,20 0 a10,10 0,1 1,-20 0 M109,60 m-10,0 a10,10 0,1 1,20 0 a10,10 0,1 1,-20 0 M99,89 m-10,0 a10,10 0,1 1,20 0 a10,10 0,1 1,-20 0 M69,89 m-10,0 a10,10 0,1 1,20 0 a10,10 0,1 1,-20 0 M59,60 m-10,0 a10,10 0,1 1,20 0 a10,10 0,1 1,-20 0 M84,68 m-5,0 a5,5 0,1 1,10 0 a5,5 0,1 1,-10 0"/>
+</vector>

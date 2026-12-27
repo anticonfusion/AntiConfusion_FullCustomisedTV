@@ -1,0 +1,72 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.anticonfusion.cinemahome'
+    compileSdk 34
+    buildToolsVersion "36.0.0"
+
+    defaultConfig {
+        applicationId 'com.anticonfusion.cinemahome'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0-beta.1'
+    }
+
+    def signingFile = System.getenv('CINEMA_KEYSTORE')
+    signingConfigs {
+        if (signingFile) {
+            publish {
+                storeFile file(signingFile)
+                keyAlias 'cinema-home'
+                storePassword System.getenv('CINEMA_PASSWORD')
+                keyPassword System.getenv('CINEMA_PASSWORD')
+                storeType 'PKCS12'
+            }
+        }
+    }
+    testOptions.unitTests.includeAndroidResources = true
+
+    buildTypes {
+        release {
+            // R8 strips and optimises the code (AndroidX included): smaller APK, faster start on a slow TV CPU.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingFile) signingConfig signingConfigs.publish
+        }
+    }
+
+    packagingOptions {
+        resources {
+            // Kotlin metadata pulled in by AndroidX's dependencies. This launcher is plain Java and never reads it;
+            // leaving it out saves about 14 KB of every install.
+            excludes += ['kotlin/**', 'META-INF/*.version', 'META-INF/*.kotlin_module', 'DebugProbesKt.bin']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.dynamicanimation:dynamicanimation:1.0.0'
+    // Test only (never in the APK): plain JVM tests for the module card validators, src/test.
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// The Android 15 JVM simulator closes java.io file descriptors through an interceptor.
+tasks.withType(Test).configureEach {
+    jvmArgs '--add-opens=java.base/java.io=ALL-UNNAMED'
+    maxHeapSize = '1250m'
+    if (project.hasProperty('androidTestJars')) {
+        systemProperty 'robolectric.offline', 'true'
+        systemProperty 'robolectric.dependency.dir', project.property('androidTestJars')
+    }
+}

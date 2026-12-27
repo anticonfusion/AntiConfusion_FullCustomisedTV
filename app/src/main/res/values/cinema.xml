@@ -1,0 +1,32 @@
+<resources>
+    <string name="welcome_title" translatable="false">Welcome home</string>
+    <string name="welcome_copy" translatable="false">Use the arrows and OK to explore. All permissions are optional. Open the gear on Home to change these choices later.</string>
+    <string name="setup_copy" translatable="false">Hold OK on an app to move or hide it. Press Down from the last row to browse Movies and Memories on a USB drive.</string>
+    <string name="start_cinema" translatable="false">Go to Home</string>
+    <string name="cinema_access" translatable="false">Optional permissions</string>
+    <string name="cinema_apps" translatable="false">Show or hide apps</string>
+    <string name="cinema_tv" translatable="false">TV settings</string>
+    <string name="cinema_wallpapers" translatable="false">Choose a background</string>
+    <string name="cinema_access_info" translatable="false">Media access lets Cinema Home browse your USB drive. Android may require precise location for the Wi-Fi name and nearby devices for the Bluetooth audio name. These labels stay on your TV.</string>
+    <string name="cinema_media" translatable="false">Photos and videos</string>
+    <string name="cinema_ssid" translatable="false">Wi-Fi name</string>
+    <string name="cinema_audio" translatable="false">Bluetooth audio name</string>
+    <string name="cinema_granted" translatable="false">%1$s   ✓</string>
+    <string name="cinema_manage_access" translatable="false">Manage in system settings</string>
+    <string name="cinema_picker" translatable="false">Choose a local image</string>
+    <string name="cinema_usb" translatable="false">Import from USB / Wallpapers</string>
+    <string name="cinema_no_usb" translatable="false">Allow photo access and place JPG, PNG or WebP images in a Wallpapers folder at the root of a USB drive.</string>
+    <string name="cinema_picker_missing" translatable="false">No local picker available. Try importing from USB.</string>
+    <string name="cinema_busy" translatable="false">Loading image…</string>
+    <string name="cinema_import_error" translatable="false">Cannot load this image. Check the file, available space and photo permissions.</string>
+    <string name="cinema_rotate" translatable="false">Shuffle every 5 minutes</string>
+    <string name="cinema_remove" translatable="false">Manage imported backgrounds</string>
+    <string name="cinema_remove_copy" translatable="false">Remove this copy from Cinema Home?</string>
+    <string name="cinema_remove_action" translatable="false">Remove copy</string>
+    <string-array name="cinema_landscapes" translatable="false">
+        <item>Amber lake</item><item>Alpine dusk</item><item>Violet night</item>
+    </string-array>
+    <string name="cinema_profile" translatable="false">Android %1$s   ·   %2$d × %3$d</string>
+    <string name="cinema_missing" translatable="false">This TV does not provide that settings screen.</string>
+    <string name="cinema_drive" translatable="false">Movies and Memories</string>
+</resources>
