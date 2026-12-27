@@ -1,0 +1,19 @@
+<resources>
+    <string name="folder_slides" translatable="false">Shuffle a folder</string>
+    <string name="folder_source" translatable="false">Choose a photo folder</string>
+    <string name="folder_storage" translatable="false">TV storage</string>
+    <string name="folder_drive" translatable="false">USB drive %1$d</string>
+    <string name="folder_stop" translatable="false">Stop shuffling and restore previous background</string>
+    <plurals name="folder_use" translatable="false">
+        <item quantity="one">Use this folder  ·  %1$d photo</item>
+        <item quantity="other">Use this folder  ·  %1$d photos</item>
+    </plurals>
+    <string name="folder_up" translatable="false">Go back one level</string>
+    <string name="folder_empty" translatable="false">No supported photos here. Choose a subfolder or go back.</string>
+    <string name="folder_confirm" translatable="false">Show this folder’s photos to everyone on Home? Only this folder, no videos. Choose how often to change.</string>
+    <string-array name="folder_times" translatable="false"><item>Every minute</item><item>Every 5 minutes</item><item>Every 15 minutes</item><item>Every 30 minutes</item></string-array>
+    <string name="folder_missing" translatable="false">Folder unavailable. Check the drive and photo access.</string>
+    <string name="folder_permission" translatable="false">Allow photo access to browse folders.</string>
+    <string name="folder_active" translatable="false">Shuffling  ·  %1$s</string>
+    <string name="folder_loading" translatable="false">Reading folder…</string>
+</resources>

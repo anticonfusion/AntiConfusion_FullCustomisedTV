@@ -113,6 +113,12 @@
             android:layout_marginTop="28dp" />
 
         <TextView
+            android:id="@+id/folderSlides"
+            style="@style/SettingsRow"
+            android:text="@string/folder_slides"
+            android:layout_marginTop="28dp" />
+
+        <TextView
             android:id="@+id/animationsChoice"
             style="@style/SettingsRow"
             android:layout_marginTop="28dp" />

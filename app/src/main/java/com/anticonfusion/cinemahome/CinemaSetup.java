@@ -168,6 +168,7 @@ public final class CinemaSetup extends Activity {
             int style=i;
             actions.add(()->apply(style,WallpaperRotation.CHOICE_NONE,false));
         }
+        labels.add(getString(R.string.folder_slides));actions.add(()->WallpaperFolderActivity.open(this));
         labels.add(getString(R.string.cinema_picker));actions.add(this::pick);
         labels.add(getString(R.string.cinema_usb));actions.add(this::usb);
         List<File> files=collection();
@@ -208,7 +209,7 @@ public final class CinemaSetup extends Activity {
         prefs.edit().putLong(Config.SETTINGS_REVISION_KEY,prefs.getLong(Config.SETTINGS_REVISION_KEY,0)+1).apply();
     }
     private void apply(int style,String name,boolean rotate){
-        SharedPreferences.Editor edit=prefs.edit().putBoolean(ROTATE,rotate);
+        SharedPreferences.Editor edit=prefs.edit().remove(FolderSlides.PATH).remove(FolderSlides.MINUTES).putBoolean(ROTATE,rotate);
         if(style>=0)edit.putInt(CinemaBackdrop.PREF,style);
         edit.putString(Config.WALLPAPER_CHOICE_KEY,name).apply();
         revision();
@@ -223,6 +224,7 @@ public final class CinemaSetup extends Activity {
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request==FolderSlides.REQUEST && result==RESULT_OK)finish();
         if(request==PICK && result==RESULT_OK && data!=null && data.getData()!=null)
             load(data.getData(),null);
     }

@@ -52,8 +52,13 @@ final class WallpaperPlayer {
     /** The picture on screen, released once the next one has been drawn. */
     private Bitmap current;
     private ImageView outgoingImage;
-    private boolean active;
-    private boolean closed;
+    private volatile boolean active;
+    private volatile boolean closed;
+    private final FolderSlides slides;
+    private final android.graphics.drawable.Drawable fallback;
+    private final long slideInterval;
+    private final Runnable changeSlide = this::update;
+    private long slideDue;
     private boolean loading;
     private String displayed = "";
     /** wallpaper_captions: the shown picture's name from wallpapers/captions.txt; null when off or there are none. */
@@ -68,6 +73,11 @@ final class WallpaperPlayer {
 
     WallpaperPlayer(Context context, FrameLayout root, Config config) {
         this.root = root;
+        SharedPreferences settings = context.getSharedPreferences(Config.SETTINGS_NAME, Context.MODE_PRIVATE);
+        String path = settings.getString(FolderSlides.PATH, "");
+        slides = path.isEmpty() ? null : new FolderSlides(new File(path));
+        slideInterval = Math.max(1, settings.getInt(FolderSlides.MINUTES, 5)) * 60_000L;
+        fallback = slides == null ? null : root.getBackground();
         backgroundColor = config.backgroundColor;
         files = new ArrayList<>(config.wallpapers);
         interval = config.wallpaperRotationMinutes * 60_000L;
@@ -92,13 +102,14 @@ final class WallpaperPlayer {
         image = new ImageView(context);
         image.setScaleType(ImageView.ScaleType.CENTER_CROP);
         image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        names = config.wallpaperCaptions && config.wallpaperEnabled && !files.isEmpty()
+        names = slides == null && config.wallpaperCaptions && config.wallpaperEnabled && !files.isEmpty()
                 ? WallpaperCaptions.read(files.get(0).getParentFile()) : Collections.emptyMap();
         caption = names.isEmpty() ? null : makeCaption(context, root);
-        if (config.wallpaperEnabled && !files.isEmpty()) {
+        if (slides != null || (config.wallpaperEnabled && !files.isEmpty())) {
             root.addView(image, 0, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            showFirst();
+            if (slides == null) showFirst();
+            else image.setColorFilter(0x42000000);
         }
     }
 
@@ -139,6 +150,7 @@ final class WallpaperPlayer {
 
     void stop() {
         active = false;
+        root.removeCallbacks(changeSlide);
         finishCrossfade();
     }
 
@@ -151,7 +163,9 @@ final class WallpaperPlayer {
         // let Android reclaim its native buffer after rendering releases it instead of recycling it mid-frame.
         current = null;
         displayed = "";
-        root.setBackgroundColor(backgroundColor);
+        if (fallback != null) root.setBackground(fallback);
+        else root.setBackgroundColor(backgroundColor);
+        slideDue = 0;
     }
 
     /** The pictures the rotation picks from now: wallpaper_moods' group for the time of day, or the whole collection. */
@@ -167,13 +181,19 @@ final class WallpaperPlayer {
 
     void close() {
         active = false;
+        root.removeCallbacks(changeSlide);
         closed = true;
         finishCrossfade();
         decoder.shutdownNow();
     }
 
     void update() {
-        if (!active || closed || loading || files.isEmpty()) return;
+        if (!active || closed || loading) return;
+        if (slides != null) {
+            updateSlides();
+            return;
+        }
+        if (files.isEmpty()) return;
         String previous = preferences.getString("image", "");
         // A picture outside the time of day's group (the group changed) is replaced at once, not after the interval.
         List<File> playable = playable();
@@ -206,6 +226,34 @@ final class WallpaperPlayer {
                     preferences.edit().putString("image", displayed)
                             .putLong("changed", System.currentTimeMillis()).apply();
                 }
+            });
+        });
+    }
+
+    /** Decode only while Home is visible. A removed USB drive falls back to the landscape. */
+    private void updateSlides() {
+        root.removeCallbacks(changeSlide);
+        long remaining = slideDue - android.os.SystemClock.elapsedRealtime();
+        if (remaining > 0) {
+            root.postDelayed(changeSlide, remaining);
+            return;
+        }
+        int limit = Math.min(1920, Math.max(width, height));
+        Context context = root.getContext().getApplicationContext();
+        loading = true;
+        decoder.execute(() -> {
+            Bitmap frame = slides.next(context, limit, () -> closed || !active);
+            root.post(() -> {
+                loading = false;
+                if (closed || !active) {
+                    if (frame != null) frame.recycle();
+                    return;
+                }
+                if (frame != null) show(frame);
+                else releaseForMemoryPressure();
+                long wait = frame == null ? 60_000L : slideInterval;
+                slideDue = android.os.SystemClock.elapsedRealtime() + wait;
+                root.postDelayed(changeSlide, wait);
             });
         });
     }
@@ -277,6 +325,7 @@ final class WallpaperPlayer {
             outgoingImage = new ImageView(root.getContext());
             outgoingImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
             outgoingImage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            if (slides != null) outgoingImage.setColorFilter(image.getColorFilter());
             outgoingImage.setImageBitmap(old);
             root.addView(outgoingImage, root.indexOfChild(image), new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
