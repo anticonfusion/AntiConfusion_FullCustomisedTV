@@ -1,6 +1,6 @@
 # Installation and recovery
 
-The [beta release](https://github.com/anticonfusion/AntiConfusion_FullCustomisedTV/releases/tag/v1.0.0-beta.4) includes the signed APK, its SHA-256 checksum, and an optional Python installer. No account or Internet connection is required on the TV.
+The [beta release](https://github.com/anticonfusion/Cinema-Home/releases/tag/v1.0.0-beta.4) includes the signed APK, its SHA-256 checksum, and an optional Python installer. No account or Internet connection is required on the TV.
 
 ![First start on a simulated Android TV](images/setup.png)
 

@@ -1,10 +1,10 @@
-# Cinema Home
+# Cinema Home by AntiConfusion
 
-A remote-friendly, offline launcher for Android TV and Google TV. Choose your apps, play movies and browse photos from a USB drive without creating an account.
+A free, ad-free, offline launcher for Android TV and Google TV. Choose your apps, play movies and browse photos from a USB drive without creating an account.
 
-**[Download the signed beta](https://github.com/anticonfusion/AntiConfusion_FullCustomisedTV/releases/tag/v1.0.0-beta.4)** · [Installation and rollback](docs/INSTALL.md) · [Build and test](docs/BUILD.md) · [Privacy](docs/PRIVACY.md)
+**[Download APK](https://github.com/anticonfusion/Cinema-Home/releases/download/v1.0.0-beta.4/Cinema-Home.apk)** · [Watch the 30-second demo](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4) · **[Release files](https://github.com/anticonfusion/Cinema-Home/releases/tag/v1.0.0-beta.4)** · [Installation and rollback](docs/INSTALL.md) · [Build and test](docs/BUILD.md) · [Privacy](docs/PRIVACY.md)
 
-![Home with the Amber lake background, clock and five example apps](docs/images/home.png)
+[![Cinema Home by AntiConfusion – 30-second tour of the home screen, settings and USB library](docs/media/demo.gif)](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4)
 
 ## Try it on your TV
 
