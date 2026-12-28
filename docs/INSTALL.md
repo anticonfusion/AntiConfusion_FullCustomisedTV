@@ -1,6 +1,6 @@
 # Installation and recovery
 
-The [beta release](https://github.com/anticonfusion/AntiConfusion_FullCustomisedTV/releases/tag/v1.0.0-beta.1) includes the signed APK, its SHA-256 checksum, and an optional Python installer. No account or Internet connection is required on the TV.
+The [beta release](https://github.com/anticonfusion/AntiConfusion_FullCustomisedTV/releases/tag/v1.0.0-beta.3) includes the signed APK, its SHA-256 checksum, and an optional Python installer. No account or Internet connection is required on the TV.
 
 ![First start on a simulated Android TV](images/setup.png)
 
@@ -9,7 +9,11 @@ The [beta release](https://github.com/anticonfusion/AntiConfusion_FullCustomised
 1. Put `Cinema-Home.apk` on a USB drive and open it using a file manager on the TV.
 2. If the TV prompts, allow installs from that file manager for this installation. Turn that permission back off afterward.
 3. Open Cinema Home from Apps and test it with your remote. If your TV offers a launcher choice, use **Just once** during testing.
-4. Return to the gear to change permissions, apps and wallpapers. If desired, choose **Choose default home** and select Cinema Home. Leave the original launcher enabled.
+4. To use Cinema Home as your launcher, open **Gear → Launcher settings → Choose default home** and select Cinema Home. Keep the factory launcher enabled. Test the Home button from another app.
+
+## Open USB media
+
+Create folders named `Movies` and `Memories` at the top level of the USB drive. Put films in Movies and photo or video albums in Memories. Connect the drive, allow photo and video access under **Gear → Optional permissions**, then press **Down** from the last row of apps. Choose **Movies** or **Memories** and press **OK**. Press **Up** on the chooser to return to Home. See the [remote controls](../README.md) for zoom, rotation, panning and playback.
 
 ## Install from a computer
 
@@ -33,7 +37,7 @@ To open the optional system chooser after testing, run `python3 cinema.py choose
 
 ## Return to the previous launcher
 
-Open **Gear → Choose default home** and select your old launcher. If you used the installer, you can also reconnect the same computer and TV profile and run the following.
+Open **Gear → Launcher settings → Choose default home** and select your old launcher. If you used the installer, you can also reconnect the same computer and TV profile and run the following.
 
 ```sh
 python3 cinema.py restore

@@ -2,7 +2,7 @@
 
 A remote-friendly, offline launcher for Android TV and Google TV. Choose your apps, play movies and browse photos from a USB drive without creating an account.
 
-**[Download the signed beta](https://github.com/anticonfusion/AntiConfusion_FullCustomisedTV/releases/tag/v1.0.0-beta.1)** · [Installation and rollback](docs/INSTALL.md) · [Build and test](docs/BUILD.md) · [Privacy](docs/PRIVACY.md)
+**[Download the signed beta](https://github.com/anticonfusion/AntiConfusion_FullCustomisedTV/releases/tag/v1.0.0-beta.3)** · [Installation and rollback](docs/INSTALL.md) · [Build and test](docs/BUILD.md) · [Privacy](docs/PRIVACY.md)
 
 ![Home with the Amber lake background, clock and five example apps](docs/images/home.png)
 
@@ -10,7 +10,7 @@ A remote-friendly, offline launcher for Android TV and Google TV. Choose your ap
 
 1. Download **Cinema-Home.apk** from the release and open it with the TV’s file manager. If the TV has no file manager, use the [computer installer](docs/INSTALL.md).
 2. Open **Cinema Home** from Apps. Choose **Go to Home** to skip permissions, or grant only the features you want.
-3. Try the remote, Settings and USB playback before choosing **Gear → Choose default home**. Keep your original launcher enabled. Some TVs only allow Cinema Home to run as an app.
+3. Try the remote, Settings and USB playback before choosing **Gear → Launcher settings → Choose default home**. Keep your original launcher enabled. Some TVs only allow Cinema Home to run as an app.
 
 ## Make it yours
 
@@ -69,7 +69,7 @@ Photo filenames stay centered below the preview and full-screen view. Zoom and r
 - Android 10 and later can use an additional HEVC decoding path if the system HEIC reader fails. It displays the primary still image. Unusual image profiles, very large images and unsupported codecs may fail.
 - Some Android boxes have no TV app catalogue. Use **Show or hide apps** to add ordinary Android apps that support a remote. The optional installer checks for Android TV features.
 - Fire TV Home replacement is outside this beta’s support. Samsung Tizen, LG webOS, Roku OS and VIDAA cannot run this Android APK natively.
-- The beta was checked with simulated Android 12 and 15 environments and 720p, 1080p and 4K viewports. The screenshots are rendered from Android views using fictional app fixtures. Physical TV compatibility is still being evaluated.
+- Tested on a Sony BRAVIA running Android TV 12 and in simulated Android 12 and 15 environments at 720p, 1080p and 4K. The screenshots use fictional app fixtures. Other TV models and third-party icon packs still need device testing.
 
 ## Offline operation
 
