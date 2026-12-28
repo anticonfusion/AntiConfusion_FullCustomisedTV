@@ -15,6 +15,12 @@ The [beta release](https://github.com/anticonfusion/Cinema-Home/releases/tag/v1.
 
 Create folders named `Movies` and `Memories` at the top level of the USB drive. Put films in Movies and photo or video albums in Memories. Connect the drive, allow photo and video access under **Gear → Optional permissions**, then press **Down** from the last row of apps. Choose **Movies** or **Memories** and press **OK**. Press **Up** on the chooser to return to Home. See the [remote controls](../README.md) for zoom, rotation, panning and playback.
 
+### View HEIC and HEIF photos
+
+Copy a photo such as `Lake.HEIC` into `Memories/Holiday/` on the drive. Open **Memories → Holiday**, highlight the photo for a preview and press **OK** for full screen. JPEG conversion is unnecessary on compatible TVs. Allow a few seconds for a large photo to open.
+
+If JPEG works in the same folder but HEIC does not, check [TV compatibility](../README.md#compatibility). Cinema Home can display the primary still image. The TV’s decoder determines which files open.
+
 ## Install from a computer
 
 This method works with Python 3.9+ and Android SDK Platform Tools on macOS, Linux or Windows. Use `py -3` in place of `python3` on Windows if needed. Download these three files from the same release into one folder.
@@ -49,7 +55,7 @@ This restores the previous Home choice when Android permits it. If the saved com
 
 - **Update** by installing a newer signed APK over the existing one. A separately built APK signed with another key cannot update the release. Avoid uninstalling until you have restored the previous Home and accounted for local settings.
 - **Missing drive** — Check the TV can read the drive, check folder capitalization, and grant access to the relevant media types. Selected-photo access may expose only part of a collection.
-- **Blank picture or silent video** — Try a smaller JPEG or an H.264/AAC MP4 to distinguish file support from storage access. HEIC previews can take a few seconds. The library indexes up to 2,000 movies and examines up to 20,000 entries per scan.
+- **Blank picture or silent video** — Try a smaller JPEG or an H.264/AAC MP4 to distinguish file support from storage access. See [HEIC and HEIF photos](#view-heic-and-heif-photos). The library indexes up to 2,000 movies and examines up to 20,000 entries per scan.
 - **Shuffle a folder** — Go to **Gear → Choose a background → Shuffle a folder**. Select a USB drive or TV storage, browse to your photos, select **Use this folder**, then choose a time interval. Back goes up a level. Directly contained photos appear in random order without copying them. If the drive is disconnected, the launcher falls back to its background at the next change and retries. Select **Stop shuffling** in the same menu to restore your previous background.
 - **Empty DVD folder** — Some TVs classify DVD VOB files as generic data, so Android may hide them from media apps. IFO files contain navigation information. See [direct USB playback](#direct-usb-playback).
 - **No wallpaper picker** — Select **Shuffle a folder** and choose a folder with one photo for a fixed background.

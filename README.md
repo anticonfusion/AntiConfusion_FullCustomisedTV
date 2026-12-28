@@ -1,12 +1,12 @@
 # Cinema Home by AntiConfusion
 
-A free, ad-free, offline launcher for Android TV and Google TV. Choose your apps, play movies and browse photos from a USB drive without creating an account.
+A free, ad-free, offline launcher for Android TV and Google TV. Preview movies from USB and browse **HEIC and HEIF photos** in Memories on compatible TVs. No account required.
 
-**[Download APK](https://github.com/anticonfusion/Cinema-Home/releases/download/v1.0.0-beta.4/Cinema-Home.apk)** · [Watch the 30-second demo](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4) · **[Release files](https://github.com/anticonfusion/Cinema-Home/releases/tag/v1.0.0-beta.4)** · [Installation and rollback](docs/INSTALL.md) · [Build and test](docs/BUILD.md) · [Privacy](docs/PRIVACY.md)
+**[Download APK](https://github.com/anticonfusion/Cinema-Home/releases/download/v1.0.0-beta.4/Cinema-Home.apk)** · [Watch with sound · 22.5s](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4) · **[Release files](https://github.com/anticonfusion/Cinema-Home/releases/tag/v1.0.0-beta.4)** · [Installation and rollback](docs/INSTALL.md) · [Build and test](docs/BUILD.md) · [Privacy](docs/PRIVACY.md)
 
-[![Cinema Home by AntiConfusion – preview a USB movie, play it full screen and explore Memories](docs/media/demo.gif)](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4)
+[![Cinema Home by AntiConfusion – preview USB movies, open a HEIC photo in Memories and zoom in](docs/media/demo.webp)](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4)
 
-The tour combines sample Home and Library screens with illustrated playback and gallery sequences. It uses an original soundtrack and sample travel images.
+Select the preview for the **1080p tour with sound**. The tour uses Cinema Home’s Android views with sample movies and photos. [How the demo was made and media credits](docs/MEDIA.md)
 
 ## Try it on your TV
 
@@ -44,6 +44,8 @@ Memories/
 
 Press **Down** from the last app row, then choose **Movies** or **Memories**. **Up** on the two-card chooser returns to Home. **Gear → Choose a background → Shuffle a folder** plays a random sequence of photos from a folder you choose every 1, 5, 15 or 30 minutes while Home is visible. Subfolders and videos are excluded. Use the same menu to stop and restore your previous background.
 
+**HEIC photos from your phone** work directly from USB on [compatible TVs](#compatibility). Open **Memories**, choose an album and press **OK** on a photo. Press **Up** to zoom, then use the arrows to explore. You can leave the original files on your drive.
+
 For unindexed DVD video files, see [direct USB playback](docs/INSTALL.md#direct-usb-playback).
 
 ![The USB library with Movies and Memories](docs/images/library.png)
@@ -63,7 +65,7 @@ Photo filenames stay centered below the preview and full-screen view. Zoom and r
 ## Compatibility
 
 - The APK targets Android TV and Google TV running Android 8.0 or later. The manufacturer must allow sideloading. Home replacement, remote shortcuts, storage access, Wi-Fi names and codecs depend on the firmware.
-- Android 10 and later can use an additional HEVC decoding path if the system HEIC reader fails. It displays the primary still image. Unusual image profiles, very large images and unsupported codecs may fail.
+- **HEIC / HEIF** support depends on your TV’s decoder. On Android 10 and later, Cinema Home can also try HEVC decoding if the system HEIC reader fails. It displays the primary still image. Unusual image profiles, very large images and unsupported codecs may fail.
 - Some Android boxes have no TV app catalogue. Use **Show or hide apps** to add ordinary Android apps that support a remote. The optional installer checks for Android TV features.
 - Fire TV Home replacement is outside this beta’s support. Samsung Tizen, LG webOS, Roku OS and VIDAA cannot run this Android APK natively.
 - Tested on a Sony BRAVIA running Android TV 12 and in simulated Android 12 and 15 environments at 720p, 1080p and 4K. The screenshots use fictional app fixtures. Other TV models still need device testing.
