@@ -13,7 +13,14 @@ The [beta release](https://github.com/anticonfusion/Cinema-Home/releases/tag/v1.
 
 ## Open USB media
 
-Create folders named `Movies` and `Memories` at the top level of the USB drive. Put films in Movies and photo or video albums in Memories. Connect the drive, allow photo and video access under **Gear → Optional permissions**, then press **Down** from the last row of apps. Choose **Movies** or **Memories** and press **OK**. Press **Up** on the chooser to return to Home. See the [remote controls](../README.md) for zoom, rotation, panning and playback.
+> [!WARNING]
+> **Required folder names and location for USB drives and external HDDs**
+>
+> Create `Movies` for films and `Memories` for photo and video albums **at the root of the drive** (the first level you see when you open it). Use these exact names and capital letters.
+>
+> Cinema Home finds `Movies/Action/` and `Memories/Goa/`. It skips `movies/`, `Media/Movies/` and `Photos/Memories/`.
+
+Connect the drive, allow photo and video access under **Gear → Optional permissions**, then press **Down** from the last row of apps. Choose **Movies** or **Memories** and press **OK**. Press **Up** on the chooser to return to Home. See the [remote controls](../README.md) for zoom, rotation, panning and playback.
 
 ### View HEIC and HEIF photos
 

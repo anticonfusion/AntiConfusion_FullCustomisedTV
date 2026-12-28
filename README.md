@@ -29,7 +29,12 @@ Select the preview for the **1080p tour with sound**. The tour uses Cinema Homeâ
 
 ## Movies and Memories
 
-Use a removable drive your TV can read. Put these folders at the top level and keep the capitalization.
+> [!WARNING]
+> **Required folder names and location for USB drives and external HDDs**
+>
+> Create `Movies` for films and `Memories` for photo and video albums **at the root of the drive** (the first level you see when you open it). Use these exact names and capital letters.
+>
+> Cinema Home finds `Movies/Action/` and `Memories/Goa/`. It skips `movies/`, `Media/Movies/` and `Photos/Memories/`.
 
 ```text
 Movies/
