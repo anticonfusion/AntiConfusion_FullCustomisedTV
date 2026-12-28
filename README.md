@@ -4,7 +4,9 @@ A free, ad-free, offline launcher for Android TV and Google TV. Choose your apps
 
 **[Download APK](https://github.com/anticonfusion/Cinema-Home/releases/download/v1.0.0-beta.4/Cinema-Home.apk)** · [Watch the 30-second demo](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4) · **[Release files](https://github.com/anticonfusion/Cinema-Home/releases/tag/v1.0.0-beta.4)** · [Installation and rollback](docs/INSTALL.md) · [Build and test](docs/BUILD.md) · [Privacy](docs/PRIVACY.md)
 
-[![Cinema Home by AntiConfusion – 30-second tour of the home screen, settings and USB library](docs/media/demo.gif)](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4)
+[![Cinema Home by AntiConfusion – preview a USB movie, play it full screen and explore Memories](docs/media/demo.gif)](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4)
+
+The tour combines sample Home and Library screens with illustrated playback and gallery sequences. It uses an original soundtrack and sample travel images.
 
 ## Try it on your TV
 
