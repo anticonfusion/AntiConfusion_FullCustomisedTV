@@ -3,33 +3,13 @@ package com.anticonfusion.cinemahome;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.net.Uri;
-import android.os.Build;
-import android.os.storage.StorageVolume;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
-import java.util.ArrayList;
-import java.util.List;
 
 /** Import only the selected local image. No external paths, metadata or URI grants are retained. */
 final class LocalWallpapers {
     private static final int MAX_INPUT = 24 * 1024 * 1024;
-
-    static List<File> usb(Context context) {
-        List<File> pictures = new ArrayList<>();
-        for (StorageVolume drive : MovieLibrary.drives(context)) {
-            File mount = Build.VERSION.SDK_INT >= 30 ? drive.getDirectory() : null;
-            String id = drive.getUuid();
-            if (mount == null && id != null && id.matches("[A-Za-z0-9_-]+")) mount = new File("/storage", id);
-            if (mount == null) continue;
-            File folder = new File(mount, "Wallpapers");
-            if (!Files.isDirectory(folder.toPath(), LinkOption.NOFOLLOW_LINKS)) continue;
-            for (File image : WallpaperRotation.images(folder)) {
-                if (Files.isRegularFile(image.toPath(), LinkOption.NOFOLLOW_LINKS)) pictures.add(image);
-            }
-        }
-        return pictures;
-    }
 
     static File importImage(Context context, Uri uri, File usb) throws IOException {
         File root = Config.dir(context);

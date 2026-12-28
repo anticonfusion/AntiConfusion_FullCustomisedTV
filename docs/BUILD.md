@@ -39,3 +39,56 @@ aapt dump permissions app/build/outputs/apk/release/app-release.apk
 Verify that no Internet permission exists. Copy the signed output to a release staging folder as `Cinema-Home.apk`. Generate its SHA-256 file with `shasum -a 256 Cinema-Home.apk > Cinema-Home.apk.sha256`. Attach both and `cinema.py` to the release. Keep generated packages out of the source history.
 
 The original beta signer’s SHA-256 certificate fingerprint is `356f55b1e0998bd5a2bdd563bcf11a2861b5d693d230ebd4e748ab24d9d1bd4f`.
+
+## Change, test and deploy
+
+Start with a clean working tree on main. Pull with `git pull --ff-only`, make the changes and increment both version fields in `app/build.gradle`. Update the release links in README.md and docs/INSTALL.md. Use the same signing key for every update.
+
+Run these commands from the repository root with the signing variables and Android SDK tools configured as above. On an offline machine add the offline flags described above.
+
+```sh
+./gradlew testReleaseUnitTest lintRelease assembleRelease
+python3 -m unittest discover -s tests
+apk=app/build/outputs/apk/release/app-release.apk
+apksigner verify --print-certs "$apk"
+adb devices -l
+```
+
+Confirm the signer and the TV model. Replace TV_SERIAL with the exact identifier in the device list. Connect using `adb connect HOST:PORT` first if the TV uses network debugging. Keep local addresses out of commits.
+
+```sh
+adb -s TV_SERIAL install --user 0 -r "$apk"
+adb -s TV_SERIAL shell am start -W -n com.anticonfusion.cinemahome/.MainActivity
+adb -s TV_SERIAL shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+```
+
+Check the changed feature, remote navigation and Home from another app. Test USB playback when changing media handling. Use the [recovery guide](INSTALL.md) if Home stops working. A debug build normally has a different signer. Never uninstall the active launcher to work around a signature failure.
+
+## Push and release
+
+Refresh affected screenshots from `app/build/screens/` using synthetic fixtures. Review every staged file, including newly added files. Git ignores only untracked files. If credentials entered history, revoke them and clean the history before publishing.
+
+```sh
+git status --short
+git add -p
+# Use git add with the exact paths of any new source or documentation files.
+git diff --cached --check
+git diff --cached
+git commit -m "Describe the tested change"
+git status --short
+```
+
+Continue only with a clean tree and the APK built from that exact change. Replace the example tag with the version from app/build.gradle. Confirm the destination with `git remote -v`. The following commands use GitHub CLI and macOS shasum.
+
+```sh
+tag=v1.0.0-beta.5
+stage=$(mktemp -d)
+cp "$apk" "$stage/Cinema-Home.apk"
+(cd "$stage" && shasum -a 256 Cinema-Home.apk > Cinema-Home.apk.sha256 && shasum -a 256 -c Cinema-Home.apk.sha256)
+git tag -a "$tag" -m "Cinema Home $tag"
+git push --atomic origin main "refs/tags/$tag"
+gh release create "$tag" --verify-tag --prerelease --generate-notes "$stage/Cinema-Home.apk" "$stage/Cinema-Home.apk.sha256" cinema.py
+gh release view "$tag" --json url,assets
+```
+
+Compare the uploaded APK digest with the local SHA-256 file. Disable TV debugging when finished. Keep the signing key, password and local device records outside the repository.

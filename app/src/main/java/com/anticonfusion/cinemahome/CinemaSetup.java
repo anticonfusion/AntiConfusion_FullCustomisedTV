@@ -21,7 +21,7 @@ public final class CinemaSetup extends Activity {
     static final int REQUEST = 716, LIBRARY = RESULT_FIRST_USER + 1, MEDIA = RESULT_FIRST_USER + 2;
     static final String WELCOME = "welcome", ROTATE = "local_rotation";
     private static final String SEEN = "setup_seen";
-    private static final int ACCESS = 1, PICK = 2, USB = 3;
+    private static final int ACCESS = 1, PICK = 2;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private SharedPreferences prefs;
     private LinearLayout menu;
@@ -71,7 +71,6 @@ public final class CinemaSetup extends Activity {
         if(first) row(R.string.start_cinema,this::finish);
         if(first) row(R.string.cinema_access,this::permissions);
         row(R.string.cinema_wallpapers,this::wallpapers);
-        row(R.string.cinema_icon_style,this::icons);
         row(R.string.cinema_apps,()->{setResult(LIBRARY);finish();});
         row(R.string.reorder,()->{
             setResult(RESULT_OK,new Intent().putExtra(LauncherSettingsActivity.EXTRA_REORDER,true));
@@ -151,34 +150,6 @@ public final class CinemaSetup extends Activity {
                 }).show();
     }
 
-    private void icons() {
-        busy = true;
-        worker.execute(() -> {
-            Map<String,String> packs = CinemaIcons.available(this);
-            runOnUiThread(() -> {
-                busy = false;
-                if (isFinishing() || isDestroyed()) return;
-                List<String> values = new ArrayList<>(Arrays.asList("", CinemaIcons.DARK));
-                List<String> labels = new ArrayList<>(Arrays.asList(getString(R.string.cinema_icon_default),
-                        getString(R.string.cinema_icon_dark)));
-                for (Map.Entry<String,String> entry : packs.entrySet()) {
-                    values.add(entry.getKey());
-                    labels.add(getString(R.string.cinema_icon_pack,entry.getValue()));
-                }
-                int selected = values.indexOf(prefs.getString(CinemaIcons.KEY, ""));
-                TextView info = label(getString(R.string.cinema_icon_info),27,Color.WHITE);
-                info.setPadding(px(45),px(32),px(45),px(20));
-                new AlertDialog.Builder(this).setCustomTitle(info)
-                        .setSingleChoiceItems(labels.toArray(new String[0]), selected, (d,i)->{
-                            d.dismiss();
-                            prefs.edit().putString(CinemaIcons.KEY,values.get(i)).apply();
-                            revision();
-                            finish();
-                        }).setNegativeButton(android.R.string.cancel,null).show();
-            });
-        });
-    }
-
     private void permissions(){
         List<String> labels=new ArrayList<>();
         List<Runnable> actions=new ArrayList<>();
@@ -203,10 +174,6 @@ public final class CinemaSetup extends Activity {
         super.onRequestPermissionsResult(code,permissions,results);
         if(isFinishing())return;
         if(code==ACCESS) permissions();
-        if(code==USB) {
-            if(results.length>0 && results[0]==PackageManager.PERMISSION_GRANTED) usb();
-            else toast(R.string.cinema_no_usb);
-        }
     }
     private List<File> collection(){
         File dir=Config.dir(this);
@@ -221,7 +188,6 @@ public final class CinemaSetup extends Activity {
         }
         labels.add(getString(R.string.folder_slides));actions.add(()->WallpaperFolderActivity.open(this));
         labels.add(getString(R.string.cinema_picker));actions.add(this::pick);
-        labels.add(getString(R.string.cinema_usb));actions.add(this::usb);
         List<File> files=collection();
         if(files.size()>1){
             labels.add(getString(R.string.cinema_rotate));actions.add(()->apply(-1,null,true));
@@ -278,22 +244,6 @@ public final class CinemaSetup extends Activity {
         if(request==FolderSlides.REQUEST && result==RESULT_OK)finish();
         if(request==PICK && result==RESULT_OK && data!=null && data.getData()!=null)
             load(data.getData(),null);
-    }
-    private void usb(){
-        String[] access={DeviceProfile.media()[0]};
-        if(!granted(access)){requestPermissions(access,USB);return;}
-        busy=true;
-        worker.execute(()->{
-            List<File> files;
-            try{files=LocalWallpapers.usb(this);}catch(RuntimeException unavailable){files=Collections.emptyList();}
-            List<File> choices=files;
-            runOnUiThread(()->{
-                busy=false;
-                if(isFinishing()||isDestroyed())return;
-                if(choices.isEmpty())toast(R.string.cinema_no_usb);
-                else choose(choices,f->load(null,f));
-            });
-        });
     }
     private void load(Uri uri,File file){
         busy=true;

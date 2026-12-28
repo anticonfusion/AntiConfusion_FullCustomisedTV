@@ -2,7 +2,7 @@
 
 A remote-friendly, offline launcher for Android TV and Google TV. Choose your apps, play movies and browse photos from a USB drive without creating an account.
 
-**[Download the signed beta](https://github.com/anticonfusion/AntiConfusion_FullCustomisedTV/releases/tag/v1.0.0-beta.3)** · [Installation and rollback](docs/INSTALL.md) · [Build and test](docs/BUILD.md) · [Privacy](docs/PRIVACY.md)
+**[Download the signed beta](https://github.com/anticonfusion/AntiConfusion_FullCustomisedTV/releases/tag/v1.0.0-beta.4)** · [Installation and rollback](docs/INSTALL.md) · [Build and test](docs/BUILD.md) · [Privacy](docs/PRIVACY.md)
 
 ![Home with the Amber lake background, clock and five example apps](docs/images/home.png)
 
@@ -19,7 +19,6 @@ A remote-friendly, offline launcher for Android TV and Google TV. Choose your ap
 | Show or hide apps | Press OK to change which apps appear. Newly installed TV apps appear automatically. |
 | Reorder apps | Pick up a tile with OK, move it with the arrows, and press Back to place it. Press Back again to finish. |
 | Choose a background | Select a landscape, import images or shuffle a photo folder on USB or TV storage. |
-| App icons | Keep the originals, automatically adapt new and existing app icons to Cinema Dark, or choose a compatible icon pack installed on the TV. |
 | Optional permissions | Enable USB media, the current Wi-Fi name or the connected Bluetooth audio name independently. |
 | Launcher settings | Adjust the clock, motion and layout. Rows center automatically and fit up to five apps. |
 | TV settings | Open the device’s settings. |
@@ -39,15 +38,11 @@ Memories/
     Sunset.HEIC
     Portrait.jpg
     Lake.mp4
-Wallpapers/
-  Landscape.jpg
 ```
 
 Press **Down** from the last app row, then choose **Movies** or **Memories**. **Up** on the two-card chooser returns to Home. **Gear → Choose a background → Shuffle a folder** plays a random sequence of photos from a folder you choose every 1, 5, 15 or 30 minutes while Home is visible. Subfolders and videos are excluded. Use the same menu to stop and restore your previous background.
 
 For unindexed DVD video files, see [direct USB playback](docs/INSTALL.md#direct-usb-playback).
-
-**Wallpapers** is optional. Import its pictures through the gear. Copies you import as backgrounds will be visible to everyone on Home.
 
 ![The USB library with Movies and Memories](docs/images/library.png)
 
@@ -69,7 +64,7 @@ Photo filenames stay centered below the preview and full-screen view. Zoom and r
 - Android 10 and later can use an additional HEVC decoding path if the system HEIC reader fails. It displays the primary still image. Unusual image profiles, very large images and unsupported codecs may fail.
 - Some Android boxes have no TV app catalogue. Use **Show or hide apps** to add ordinary Android apps that support a remote. The optional installer checks for Android TV features.
 - Fire TV Home replacement is outside this beta’s support. Samsung Tizen, LG webOS, Roku OS and VIDAA cannot run this Android APK natively.
-- Tested on a Sony BRAVIA running Android TV 12 and in simulated Android 12 and 15 environments at 720p, 1080p and 4K. The screenshots use fictional app fixtures. Other TV models and third-party icon packs still need device testing.
+- Tested on a Sony BRAVIA running Android TV 12 and in simulated Android 12 and 15 environments at 720p, 1080p and 4K. The screenshots use fictional app fixtures. Other TV models still need device testing.
 
 ## Offline operation
 

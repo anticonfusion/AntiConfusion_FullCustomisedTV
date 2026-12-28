@@ -14,9 +14,7 @@
     <string name="cinema_granted" translatable="false">%1$s   ✓</string>
     <string name="cinema_manage_access" translatable="false">Manage in system settings</string>
     <string name="cinema_picker" translatable="false">Choose a local image</string>
-    <string name="cinema_usb" translatable="false">Import from USB / Wallpapers</string>
-    <string name="cinema_no_usb" translatable="false">Allow photo access and place JPG, PNG or WebP images in a Wallpapers folder at the root of a USB drive.</string>
-    <string name="cinema_picker_missing" translatable="false">No local picker available. Try importing from USB.</string>
+    <string name="cinema_picker_missing" translatable="false">No local picker available. Choose Shuffle a folder instead.</string>
     <string name="cinema_busy" translatable="false">Loading image…</string>
     <string name="cinema_import_error" translatable="false">Cannot load this image. Check the file, available space and photo permissions.</string>
     <string name="cinema_rotate" translatable="false">Shuffle every 5 minutes</string>
