@@ -1,0 +1,51 @@
+1
+00:00:00,180 --> 00:00:03,620
+What if movie night started the second you turned on your TV?
+
+2
+00:00:04,100 --> 00:00:07,800
+Meet Cinema Home, a free, ad-free launcher for Android TV and Google TV.
+
+3
+00:00:08,200 --> 00:00:11,650
+On first launch, choose the permissions you need. No account required.
+
+4
+00:00:12,100 --> 00:00:16,650
+Keep just your favorite apps, put them in order, and shuffle your own backgrounds.
+
+5
+00:00:17,050 --> 00:00:22,550
+On your USB drive, put two folders right at the top. Movies, and Memories.
+
+6
+00:00:23,080 --> 00:00:26,580
+Press down from the last row of apps, and open Movies.
+
+7
+00:00:27,050 --> 00:00:32,600
+Pick a folder. As you move between films, the preview changes with you.
+
+8
+00:00:33,150 --> 00:00:35,400
+Press okay, and you're in.
+
+9
+00:00:38,100 --> 00:00:42,250
+Now open Memories. Those photos from your last trip? They're right here.
+
+10
+00:00:42,650 --> 00:00:46,880
+On compatible TVs, even your iPhone photos open without converting them.
+
+11
+00:00:47,100 --> 00:00:51,800
+Press up to zoom. Now use the arrows to look around. See the boat?
+
+12
+00:00:52,150 --> 00:00:55,650
+Your apps, your movies, your photos. All offline.
+
+13
+00:00:56,100 --> 00:00:59,650
+Get Cinema Home by AntiConfusion, free on GitHub.

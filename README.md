@@ -2,11 +2,13 @@
 
 A free, ad-free, offline launcher for Android TV and Google TV. Preview movies from USB and browse **HEIC and HEIF photos** in Memories on compatible TVs. No account required.
 
-**[Download APK](https://github.com/anticonfusion/Cinema-Home/releases/download/v1.0.0-beta.4/Cinema-Home.apk)** · [Watch with sound · 22.5s](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4) · **[Release files](https://github.com/anticonfusion/Cinema-Home/releases/tag/v1.0.0-beta.4)** · [Installation and rollback](docs/INSTALL.md) · [Build and test](docs/BUILD.md) · [Privacy](docs/PRIVACY.md)
+**[Download APK](https://github.com/anticonfusion/Cinema-Home/releases/download/v1.0.0-beta.4/Cinema-Home.apk)** · [Watch the 60-second demo](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4) · **[Release files](https://github.com/anticonfusion/Cinema-Home/releases/tag/v1.0.0-beta.4)** · [Installation and rollback](docs/INSTALL.md) · [Build and test](docs/BUILD.md) · [Privacy](docs/PRIVACY.md)
 
 [![Cinema Home by AntiConfusion – preview USB movies, open a HEIC photo in Memories and zoom in](docs/media/demo.webp)](https://github.com/anticonfusion/Cinema-Home/blob/main/docs/media/Cinema-Home.mp4)
 
-Select the preview for the **1080p tour with sound**. The tour uses Cinema Home’s Android views with sample movies and photos. [How the demo was made and media credits](docs/MEDIA.md)
+Select the preview for the **one-minute walkthrough** with English narration. Learn how to set up a USB drive, preview movies and browse HEIC photos.
+
+[15-second trailer](docs/media/Cinema-Home-Trailer.mp4) · [English captions for the walkthrough](docs/media/Cinema-Home.srt) · [Demo credits](docs/MEDIA.md)
 
 ## Try it on your TV
 

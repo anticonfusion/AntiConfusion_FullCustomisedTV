@@ -2,7 +2,7 @@
 
 [Watch the tour with sound](media/Cinema-Home.mp4) · [Back to Cinema Home](../README.md)
 
-The movie preview, album grid, photo viewer and zoom controls come from Cinema Home’s Android views rendered with sample data. We composited the moving clips into the preview and added captions and an original soundtrack. The album names and movie titles are examples.
+The movie preview, album grid, photo viewer and zoom controls come from Cinema Home’s Android views rendered with sample data. We composited sample clips into the preview and added animated remote cues, AI-generated English narration and an original soundtrack. The living room is AI-generated. The album names and movie titles are examples.
 
 The lake photo was encoded as `Lake.HEIC` and decoded on macOS for the rendered gallery. The demo illustrates the controls. For playback on your own TV, see [HEIC and HEIF compatibility](../README.md#compatibility).
 
